@@ -1,0 +1,50 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interests | EventEase</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+
+    <div class="interest-page">
+        <div class="interest-card">
+
+            <h1>Discover Your Interests</h1>
+            <p>Choose the topics you love. We'll find experiences worth exploring.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="interest-grid">
+                    {% for category in categories %}
+                    <label class="interest-option">
+                        <input type="checkbox"
+                               name="categories"
+                               value="{{ category.id }}"
+                               {% if category.id in selected_ids %}checked{% endif %}>
+                        <span>{{ category.name }}</span>
+                    </label>
+                    {% empty %}
+                    <p>No categories available yet.</p>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="interest-save-btn">
+                    Save My Interests
+                </button>
+
+            </form>
+
+            <a href="{% url 'home' %}" class="interest-back">
+                ← Back to Events
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

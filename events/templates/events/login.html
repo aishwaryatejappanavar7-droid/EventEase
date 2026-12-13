@@ -1,0 +1,32 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EventEase</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <a href="/" class="logo">event<span>ease</span><i>.</i></a>
+
+            <span class="eyebrow">WELCOME BACK</span>
+            <h1>Good to see you <em>again.</em></h1>
+            <p>Sign in to discover and book wonderful experiences.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="primary-btn">Sign In ↗</button>
+            </form>
+
+            <p class="auth-switch">
+                New to EventEase? <a href="{% url 'register' %}">Create an account</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

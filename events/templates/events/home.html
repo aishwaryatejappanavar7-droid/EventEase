@@ -1,0 +1,335 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase | The Art of Experiences</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        event<span>ease</span><i>.</i>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="#discover">Discover</a>
+        <a href="#categories">Collections</a>
+        <a href="#events">Events</a>
+        <a href="#organize">For Organizers</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'manage_interests' %}">My Interests</a>
+            <a href="{% url 'my_bookings' %}">My Bookings</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+
+    <a href="/admin/" class="nav-button">
+        Create an Event ↗
+    </a>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">EXPERIENCES THAT BRING US TOGETHER</span>
+
+            <h1>
+                Life is made of
+                <em>beautiful</em>
+                moments.
+            </h1>
+
+            <p>
+                From inspiring gatherings to unforgettable celebrations,
+                discover experiences that make every moment meaningful.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#events" class="primary-btn">Discover Events ↗</a>
+                <a href="#categories" class="text-link">Explore collections →</a>
+            </div>
+
+            <div class="hero-signature">
+                <span>01</span>
+                <p>DISCOVER · CONNECT · EXPERIENCE</p>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1400"
+                alt="Elegant event celebration">
+
+            <div class="hero-image-label">
+                <span>THE WORLD OF EXPERIENCES</span>
+                <strong>Make room for wonderful.</strong>
+            </div>
+
+            <div class="floating-note">
+                <span>✦</span>
+                <p>Moments worth<br>remembering</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section" id="discover">
+        <span class="eyebrow">A WORLD OF POSSIBILITIES</span>
+        <h2>Not just events.<br><em>Experiences to remember.</em></h2>
+        <p>
+            Find your people, explore your passions and discover
+            something extraordinary around every corner.
+        </p>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories-section" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE BY INTEREST</span>
+                <h2>Find your kind of <em>moment.</em></h2>
+            </div>
+            <p>Curated experiences for every interest and occasion.</p>
+        </div>
+
+        <div class="category-grid">
+            <a href="#events" class="category-card category-one">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900"
+                     alt="Conference and technology event">
+                <div class="category-overlay">
+                    <span>01 / IDEAS & INNOVATION</span>
+                    <h3>Technology</h3>
+                    <p>Explore what's next ↗</p>
+                </div>
+            </a>
+
+            <a href="#events" class="category-card category-two">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900"
+                     alt="Live music event">
+                <div class="category-overlay">
+                    <span>02 / SOUND & SOUL</span>
+                    <h3>Music</h3>
+                    <p>Feel the moment ↗</p>
+                </div>
+            </a>
+
+            <a href="#events" class="category-card category-three">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
+                     alt="Learning workshop">
+                <div class="category-overlay">
+                    <span>03 / LEARN & GROW</span>
+                    <h3>Workshops</h3>
+                    <p>Discover your potential ↗</p>
+                </div>
+            </a>
+
+            <a href="#events" class="category-card category-four">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900"
+                     alt="Elegant cultural celebration">
+                <div class="category-overlay">
+                    <span>04 / ART & CULTURE</span>
+                    <h3>Celebrations</h3>
+                    <p>Celebrate together ↗</p>
+                </div>
+            </a>
+        </div>
+    </section>
+<!-- SMART EVENT MATCH -->
+{% if user.is_authenticated and recommended_events %}
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">SMART EVENT MATCH</span>
+            <h2>Picked for <em>You.</em></h2>
+        </div>
+        <p>Experiences matched to your interests.</p>
+    </div>
+
+    <div class="event-grid">
+        {% for event in recommended_events %}
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900"
+                     alt="Recommended event">
+                <span class="event-category">{{ event.category.name }}</span>
+            </div>
+
+            <div class="event-details">
+                <p class="event-date">{{ event.date|date:"d M Y" }}</p>
+                <h3>{{ event.title }}</h3>
+
+                <p class="event-description">
+    ✦ Matched to your interests — {{ event.category.name }}
+</p>
+
+                <div class="event-meta">
+                    <span>⌖ {{ event.venue }}</span>
+                    <strong>₹{{ event.price }}</strong>
+                </div>
+
+                <a href="{% url 'event_detail' event.id %}" class="event-link">
+                    Discover event ↗
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+    <!-- EVENTS -->
+    <section class="section events-section" id="events">
+        <div class="event-search-container">
+    <form method="GET" action="/" class="event-search-form">
+
+        <div class="search-input-wrapper">
+            <span>⌕</span>
+            <input
+                type="text"
+                name="search"
+                placeholder="Search experiences..."
+                value="{{ search_query }}"
+            >
+        </div>
+
+        <div class="search-category-wrapper">
+            <select name="category" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                <option value="{{ category.name }}"
+                    {% if selected_category == category.name %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="search-submit-btn">Find Events ↗</button>
+
+        {% if search_query or selected_category %}
+        <a href="/" class="search-reset">Clear</a>
+        {% endif %}
+
+    </form>
+</div>
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">HANDPICKED FOR YOU</span>
+                <h2>Worth stepping out <em>for.</em></h2>
+            </div>
+            <p>Discover the moments waiting to happen.</p>
+        </div>
+
+        <div class="event-grid">
+            {% for event in events %}
+            <article class="event-card">
+
+                <div class="event-image">
+                    {% if event.category.name == "Workshop" %}
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900"
+                         alt="Professional workshop">
+                    {% elif event.category.name == "Technical" %}
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900"
+                         alt="Technology conference">
+                    {% elif event.category.name == "Cultural" %}
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900"
+                         alt="Cultural celebration">
+                    {% elif event.category.name == "Sports" %}
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900"
+                         alt="Sports event">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900"
+                         alt="Live event">
+                    {% endif %}
+
+                    <span class="event-category">{{ event.category.name }}</span>
+                </div>
+
+                <div class="event-details">
+                    <p class="event-date">{{ event.date|date:"d M Y" }}</p>
+                    <h3>{{ event.title }}</h3>
+                    <p class="event-description">{{ event.description }}</p>
+
+                    <div class="event-meta">
+                        <span>⌖ {{ event.venue }}</span>
+                        <strong>₹{{ event.price }}</strong>
+                    </div>
+
+                    <a href="{% url 'event_detail' event.id %}" class="event-link">
+    Discover event ↗
+</a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-events">
+                <h3>Something wonderful is coming.</h3>
+                <p>New experiences will appear here soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ORGANIZER -->
+    <section class="organizer-section" id="organize">
+        <div class="organizer-image">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200"
+                 alt="Beautifully arranged event venue">
+        </div>
+
+        <div class="organizer-content">
+            <span class="eyebrow">FOR THE DREAMERS & DOERS</span>
+            <h2>Your vision.<br><em>Our platform.</em></h2>
+            <p>
+                Have something wonderful to share with the world?
+                Bring your ideas to life and create experiences
+                people will remember.
+            </p>
+            <a href="/admin/" class="primary-btn">Start organizing ↗</a>
+        </div>
+    </section>
+
+    <!-- FINAL MESSAGE -->
+    <section class="closing-section">
+        <span class="eyebrow">YOUR NEXT STORY STARTS HERE</span>
+        <h2>Make every moment<br><em>mean something.</em></h2>
+        <a href="#events" class="text-link">Find your next experience ↗</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-main">
+        <div>
+            <a href="/" class="logo footer-logo">event<span>ease</span><i>.</i></a>
+            <p>Bringing people together, one experience at a time.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="#categories">Discover</a>
+            <a href="#events">Events</a>
+            <a href="/admin/">Organize</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 EventEase. All rights reserved.</span>
+        <span>MADE FOR MOMENTS THAT MATTER.</span>
+    </div>
+</footer>
+
+</body>
+</html>

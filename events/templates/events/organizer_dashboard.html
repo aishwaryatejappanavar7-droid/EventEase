@@ -1,0 +1,153 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Dashboard | EventEase</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">event<span>ease</span><i>.</i></a>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/admin/">Admin Panel</a>
+    </nav>
+    <a href="/logout/" class="nav-button">Logout ↗</a>
+</header>
+
+<main class="organizer-page">
+
+    <section class="organizer-heading">
+        <span class="eyebrow">EVENTEASE MANAGEMENT</span>
+        <h1>Organizer <em>Dashboard.</em></h1>
+        <p>Overview of your platform, events and attendees.</p>
+    </section>
+
+    <section class="organizer-stats">
+
+        <div class="organizer-stat-card">
+            <span>TOTAL EVENTS</span>
+            <h2>{{ total_events }}</h2>
+            <p>Events on the platform</p>
+        </div>
+
+        <div class="organizer-stat-card">
+            <span>TOTAL BOOKINGS</span>
+            <h2>{{ total_bookings }}</h2>
+            <p>Reservations received</p>
+        </div>
+
+        <div class="organizer-stat-card">
+            <span>FEEDBACK</span>
+            <h2>{{ total_feedback }}</h2>
+            <p>Reviews submitted</p>
+        </div>
+
+    </section>
+
+    <section class="organizer-section">
+
+        <div class="organizer-section-heading">
+            <div>
+                <span class="eyebrow">YOUR COLLECTION</span>
+                <h2>Manage Events</h2>
+            </div>
+            <a href="/admin/" class="organizer-action-btn">
+                Create / Manage ↗
+            </a>
+        </div>
+
+        <div class="organizer-table-wrapper">
+            <table class="organizer-table">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Capacity</th>
+                        <th>Booked</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.category.name }}</td>
+                        <td>{{ event.date|date:"d M Y" }}</td>
+                        <td>{{ event.venue }}</td>
+                        <td>{{ event.capacity }}</td>
+                        <td>{{ event.booking_set.count }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            No events created yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="organizer-section">
+
+        <div class="organizer-section-heading">
+            <div>
+                <span class="eyebrow">ATTENDEE ACTIVITY</span>
+                <h2>Recent Bookings</h2>
+            </div>
+        </div>
+
+        <div class="organizer-table-wrapper">
+            <table class="organizer-table">
+                <thead>
+                    <tr>
+                        <th>Attendee</th>
+                        <th>Event</th>
+                        <th>Ticket ID</th>
+                        <th>Booking Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.user.username }}</td>
+                        <td>{{ booking.event.title }}</td>
+                        <td class="organizer-ticket-id">
+                            {{ booking.ticket_id }}
+                        </td>
+                        <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">
+                            No bookings received yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© 2026 EventEase. All rights reserved.</span>
+        <span>MADE FOR MOMENTS THAT MATTER.</span>
+    </div>
+</footer>
+
+</body>
+</html>

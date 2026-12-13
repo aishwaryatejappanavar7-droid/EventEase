@@ -1,0 +1,78 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | EventEase</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">event<span>ease</span><i>.</i></a>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#events">Discover Events</a>
+    </nav>
+    <a href="/logout/" class="nav-button">Logout ↗</a>
+</header>
+
+<main class="bookings-page">
+    <section class="bookings-heading">
+        <span class="eyebrow">YOUR EVENT JOURNEY</span>
+        <h1>Moments you've <em>reserved.</em></h1>
+        <p>All your upcoming experiences, together in one place.</p>
+    </section>
+
+    <section class="my-bookings-list">
+        {% for booking in bookings %}
+        <article class="my-booking-card">
+            <div class="my-booking-info">
+                <span class="eyebrow">{{ booking.event.category.name }}</span>
+                <h2>{{ booking.event.title }}</h2>
+                <p>{{ booking.event.description }}</p>
+
+                <div class="my-booking-meta">
+                    <span>📅 {{ booking.event.date|date:"d M Y, h:i A" }}</span>
+                    <span>📍 {{ booking.event.venue }}</span>
+                    <span>Booked on {{ booking.booking_date|date:"d M Y" }}</span>
+                </div>
+                <div class="ticket-info">
+    <span>TICKET ID</span>
+    <strong>{{ booking.ticket_id }}</strong>
+</div>
+            </div>
+
+            <div class="booking-status">
+                <span>BOOKING STATUS</span>
+                <strong>Confirmed ✓</strong>
+                <p>₹{{ booking.event.price }}</p>
+                <form method="POST" action="{% url 'cancel_booking' booking.id %}">
+    {% csrf_token %}
+    <button type="submit" class="cancel-booking-btn">
+        Cancel Booking
+    </button>
+</form>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-bookings">
+            <h2>Your next experience awaits.</h2>
+            <p>You haven't booked any events yet.</p>
+            <a href="/#events" class="primary-btn">Explore Events ↗</a>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© 2026 EventEase. All rights reserved.</span>
+        <span>MADE FOR MOMENTS THAT MATTER.</span>
+    </div>
+</footer>
+
+</body>
+</html>

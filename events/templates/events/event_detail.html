@@ -1,0 +1,143 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.title }} | EventEase</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">event<span>ease</span><i>.</i></a>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#categories">Collections</a>
+        <a href="/#events">Events</a>
+    </nav>
+    <a href="/#events" class="nav-button">Explore More ↗</a>
+</header>
+
+<main class="detail-page">
+    {% if messages %}
+    <div class="booking-messages">
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+    <div class="detail-breadcrumb">
+        <a href="/">Home</a> / <span>{{ event.category.name }}</span>
+    </div>
+
+    <section class="detail-hero">
+        <div class="detail-heading">
+            <span class="eyebrow">AN EXPERIENCE TO REMEMBER</span>
+            <h1>{{ event.title }}</h1>
+            <p>{{ event.description }}</p>
+        </div>
+
+        <div class="detail-image">
+           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600"
+     alt="Professional business workshop and meeting">
+        </div>
+    </section>
+
+    <section class="detail-information">
+        <div class="detail-about">
+            <span class="eyebrow">THE EXPERIENCE</span>
+            <h2>Something wonderful<br><em>awaits you.</em></h2>
+            <p>{{ event.description }}</p>
+        </div>
+
+        <div class="detail-card">
+            <span class="eyebrow">EVENT INFORMATION</span>
+
+            <div class="detail-item">
+                <span>DATE & TIME</span>
+                <strong>{{ event.date|date:"d F Y" }}</strong>
+                <p>{{ event.date|date:"h:i A" }}</p>
+            </div>
+
+            <div class="detail-item">
+                <span>VENUE</span>
+                <strong>{{ event.venue }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>CATEGORY</span>
+                <strong>{{ event.category.name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>AVAILABLE CAPACITY</span>
+                <strong>{{ event.capacity }} Guests</strong>
+            </div>
+
+            <div class="detail-price">
+                <span>ENTRY PRICE</span>
+                <strong>₹{{ event.price }}</strong>
+            </div>
+
+           <form method="POST" action="{% url 'book_event' event.id %}">
+    {% csrf_token %}
+    <button type="submit" class="primary-btn detail-book-btn">
+        Book Now ↗
+    </button>
+</form>
+        </div>
+    </section>
+    <section class="feedback-section">
+    <span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+    <h2>How was the <em>experience?</em></h2>
+    <p>We would love to hear your thoughts.</p>
+
+    <form method="POST" action="{% url 'submit_feedback' event.id %}">
+        {% csrf_token %}
+
+        <label for="rating">Your Rating</label>
+        <select name="rating" id="rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Needs Improvement</option>
+        </select>
+
+        <label for="comment">Your Review</label>
+        <textarea name="comment" id="comment"
+                  placeholder="Share your experience..."
+                  required></textarea>
+
+        <button type="submit" class="primary-btn">
+            Submit Feedback ↗
+        </button>
+    </form>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-main">
+        <div>
+            <a href="/" class="logo footer-logo">event<span>ease</span><i>.</i></a>
+            <p>Bringing people together, one experience at a time.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/#events">Events</a>
+            <a href="/admin/">Organize</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 EventEase. All rights reserved.</span>
+        <span>MADE FOR MOMENTS THAT MATTER.</span>
+    </div>
+</footer>
+
+</body>
+</html>
